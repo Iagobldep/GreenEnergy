@@ -144,8 +144,9 @@ body {
             rgba(27, 53, 32, 0.85),
             rgba(27, 53, 32, 0.2)
         ),
-        url("https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1600")
+        url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThFCaeDkJ_cCZUs25fBaKWDrT-yCSJANrc-XUEuRnvikbgCM1p9j10bW3-&s=10")
         center/cover;
+    background-attachment: scroll, fixed;
 }
 
 .hero-content {
@@ -482,6 +483,13 @@ body {
         font-size: 12px;
     }
 }
+
+@media (max-width: 768px), (prefers-reduced-motion: reduce) {
+    .hero {
+        background-attachment: scroll, scroll;
+    }
+}
+
 .nav-links .btn-login {
     border: 1px solid #c5dfa5;
     padding: 10px 20px;

@@ -4,6 +4,22 @@ export function listar(callback) {
     conexao.query("SELECT * FROM compra", callback);
 }
 
+export function listarPorCliente(idCliente, callback) {
+    const sql = `
+        SELECT compra.id AS id_compra, compra.data_compra, compra.valor_total, compra.estado,
+               nota_fiscal.id AS id_nota_fiscal, nota_fiscal.tipo_pagamento,
+               item_compra.id AS id_item_compra, item_compra.id_produto,
+               produto.nome AS nome_produto, item_compra.quantidade, item_compra.preco
+        FROM compra
+        LEFT JOIN nota_fiscal ON nota_fiscal.id_compra = compra.id
+        LEFT JOIN item_compra ON item_compra.id_compra = compra.id
+        LEFT JOIN produto ON produto.id = item_compra.id_produto
+        WHERE compra.id_cliente = ?
+        ORDER BY compra.data_compra DESC, compra.id DESC, item_compra.id
+    `;
+    conexao.query(sql, [idCliente], callback);
+}
+
 export function buscarPorId(id, callback) {
     conexao.query("SELECT * FROM compra WHERE id = ?", [id], callback);
 }

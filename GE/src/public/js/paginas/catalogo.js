@@ -2,10 +2,14 @@ import { atualizarContadorCarrinho, configurarNavegacaoAutenticada } from "./nav
 
 const lista = document.querySelector('#listaProdutos');
 const mensagem = document.querySelector('#mensagemProdutos');
+const buscaProdutos = document.querySelector("#buscaProdutos");
+const filtroCategoria = document.querySelector("#filtroCategoria");
 const API_PRODUTOS = 'http://localhost:3000/produtos';
 const API_CATEGORIAS = 'http://localhost:3000/categorias';
 
 const cliente = configurarNavegacaoAutenticada();
+let produtosCatalogo = [];
+let categoriasCatalogo = [];
 
 function criarCard(produto) {
     const card = document.createElement('article');
@@ -73,35 +77,77 @@ function criarCard(produto) {
     return card;
 }
 
-async function carregarProdutos() {
-    const resposta_p = await fetch(API_PRODUTOS);
-    const produtos = await resposta_p.json();
-    console.log(produtos);
+function renderizarProdutos() {
+    const termo = buscaProdutos.value.trim().toLocaleLowerCase("pt-BR");
+    const categoriaSelecionada = filtroCategoria.value;
+    let quantidadeResultados = 0;
+    lista.replaceChildren();
 
-    const resposta_c = await fetch(API_CATEGORIAS);
-    const categorias = await resposta_c.json();
-    console.log(categorias);
+    categoriasCatalogo.forEach(categoria => {
+        if (categoriaSelecionada && String(categoria.id) !== categoriaSelecionada) {
+            return;
+        }
 
-    mensagem.textContent = "";
-
-    categorias.forEach(categoria => {
         const secao = document.createElement('section');
 
         const nome = document.createElement('h2');
         nome.textContent = categoria.nome;
 
-        secao.append(nome);
-
-        const produtosCategoria = produtos.filter(
+        const produtosCategoria = produtosCatalogo.filter(
             produto => Number(produto.id_categoria) === Number(categoria.id)
+                && `${produto.nome} ${produto.descricao}`.toLocaleLowerCase("pt-BR").includes(termo)
         );
 
+        if (produtosCategoria.length === 0) return;
+
+        secao.append(nome);
         produtosCategoria.forEach(produto => {
             secao.append(criarCard(produto));
         })
 
         lista.append(secao);
+        quantidadeResultados += produtosCategoria.length;
     });
+
+    mensagem.textContent = quantidadeResultados
+        ? ""
+        : "Nenhum produto encontrado com esses filtros.";
 }
+
+async function carregarProdutos() {
+    try {
+        const [respostaProdutos, respostaCategorias] = await Promise.all([
+            fetch(API_PRODUTOS),
+            fetch(API_CATEGORIAS)
+        ]);
+        if (!respostaProdutos.ok || !respostaCategorias.ok) {
+            throw new Error("A API não conseguiu carregar produtos e categorias.");
+        }
+
+        [produtosCatalogo, categoriasCatalogo] = await Promise.all([
+            respostaProdutos.json(),
+            respostaCategorias.json()
+        ]);
+
+        if (!Array.isArray(produtosCatalogo) || !Array.isArray(categoriasCatalogo)) {
+            throw new Error("A API retornou dados inválidos para o catálogo.");
+        }
+
+        categoriasCatalogo.forEach(categoria => {
+            const opcao = document.createElement("option");
+            opcao.value = String(categoria.id);
+            opcao.textContent = categoria.nome;
+            filtroCategoria.append(opcao);
+        });
+
+        renderizarProdutos();
+    } catch (erro) {
+        console.error("Erro ao carregar produtos e categorias:", erro);
+        mensagem.textContent = "Não foi possível carregar o catálogo. Verifique se a API está em execução.";
+    }
+}
+
+buscaProdutos.addEventListener("input", renderizarProdutos);
+filtroCategoria.addEventListener("change", renderizarProdutos);
 
 carregarProdutos();

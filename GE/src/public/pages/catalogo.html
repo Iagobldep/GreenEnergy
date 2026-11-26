@@ -18,6 +18,7 @@
             <div class="nav-links">
                 <a href="../index.html">Início</a>
                 <a href="catalogo.html" class="active">Catálogo</a>
+                <a href="historico.html">Minhas compras</a>
                 <a href="carrinho.html" class="carrinho" aria-label="Carrinho">
                     <img src="../assets/carrinho.png" alt="carrinho" width="30px" height="auto">
                     <span class="contador-carrinho" aria-live="polite" hidden>0</span>
@@ -32,6 +33,19 @@
 
     <main>
         <h1>Catálogo</h1>
+
+        <div class="filtros-catalogo">
+            <label>
+                <span>Buscar produtos</span>
+                <input id="buscaProdutos" type="search" placeholder="Digite o nome ou descrição">
+            </label>
+            <label>
+                <span>Categoria</span>
+                <select id="filtroCategoria">
+                    <option value="">Todas as categorias</option>
+                </select>
+            </label>
+        </div>
 
         <p id="mensagemProdutos" aria-live="polite">Carregando produtos...</p>
         <section id="listaProdutos" class="lista-produtos">

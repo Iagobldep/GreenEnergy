@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../tema.css">
+    <link rel="stylesheet" href="historico.css">
+    <script type="module" src="../js/paginas/historico.js"></script>
+    <title>Minhas compras | GreenEnergy</title>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <a href="../index.html" class="logo">🌿 Green Energy</a>
+            <div class="nav-links">
+                <a href="../index.html">Início</a>
+                <a href="catalogo.html">Catálogo</a>
+                <a href="historico.html" class="active">Minhas compras</a>
+                <a href="carrinho.html" class="carrinho" aria-label="Carrinho">
+                    <img src="../assets/carrinho.png" alt="carrinho" width="30" height="auto">
+                    <span class="contador-carrinho" aria-live="polite" hidden>0</span>
+                </a>
+                <div class="forms">
+                    <a href="../formularios/login.html" class="auth-link login-link">Login</a>
+                    <a href="../formularios/cadastro.html" class="auth-link cadastro-link">Cadastro</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Histórico de compras</h1>
+        <p id="mensagemHistorico" aria-live="polite">Carregando suas compras...</p>
+        <section id="listaCompras" aria-live="polite"></section>
+    </main>
+</body>
+</html>

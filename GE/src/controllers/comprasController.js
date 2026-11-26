@@ -33,6 +33,46 @@ export function listar(req, res, next) {
     });
 }
 
+export function listarPorCliente(req, res, next) {
+    comprasModel.listarPorCliente(req.id, (erro, resultado) => {
+        if (erro) return next(erro);
+
+        const comprasPorId = new Map();
+        resultado.forEach((linha) => {
+            let compra = comprasPorId.get(linha.id_compra);
+            if (!compra) {
+                compra = {
+                    id: linha.id_compra,
+                    codigo: formatarCodigo("COMP", linha.id_compra),
+                    data_compra: linha.data_compra,
+                    valor_total: Number(linha.valor_total),
+                    estado: linha.estado,
+                    nota_fiscal: linha.id_nota_fiscal
+                        ? {
+                            codigo: formatarCodigo("NF", linha.id_nota_fiscal),
+                            tipo_pagamento: linha.tipo_pagamento
+                        }
+                        : null,
+                    itens: []
+                };
+                comprasPorId.set(linha.id_compra, compra);
+            }
+
+            if (linha.id_item_compra !== null) {
+                compra.itens.push({
+                    id_produto: linha.id_produto,
+                    nome: linha.nome_produto,
+                    quantidade: Number(linha.quantidade),
+                    preco: Number(linha.preco),
+                    subtotal: Number(linha.preco) * Number(linha.quantidade)
+                });
+            }
+        });
+
+        return res.status(200).json([...comprasPorId.values()]);
+    });
+}
+
 export function buscarPorId(req, res, next) {
     comprasModel.buscarPorId(req.id, (erro, resultado) => {
         if (erro) return next(erro);
