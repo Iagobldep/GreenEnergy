@@ -3,6 +3,22 @@ const email = document.querySelector("#email");
 const senha = document.querySelector("#senha");
 const mensagem = document.querySelector("#mensagemLogin");
 
+document.querySelectorAll("[data-toggle-password]").forEach((botao) => {
+    const campoSenha = document.getElementById(botao.dataset.togglePassword);
+
+    if (!campoSenha) {
+        return;
+    }
+
+    botao.addEventListener("click", () => {
+        const mostrarSenha = campoSenha.type === "password";
+        campoSenha.type = mostrarSenha ? "text" : "password";
+        botao.textContent = mostrarSenha ? "Ocultar" : "Mostrar";
+        botao.setAttribute("aria-label", `${mostrarSenha ? "Ocultar" : "Mostrar"} senha`);
+        botao.setAttribute("aria-pressed", String(mostrarSenha));
+    });
+});
+
 formulario.addEventListener("submit", async (evento) => {
     evento.preventDefault();
 

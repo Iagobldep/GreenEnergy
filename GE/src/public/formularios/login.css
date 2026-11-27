@@ -84,6 +84,30 @@ h1 {
     border-color: #64864e;
 }
 
+.campo-senha {
+    display: flex;
+    gap: 8px;
+}
+
+.campo-senha input {
+    min-width: 0;
+    flex: 1;
+}
+
+.botao-visibilidade {
+    width: auto;
+    flex: 0 0 auto;
+    padding: 0 12px;
+    background: white;
+    border: 1px solid #dce4d7;
+    color: #36543b;
+    font-size: 13px;
+}
+
+.botao-visibilidade:hover {
+    background: #f3f6f1;
+}
+
 button {
     width: 100%;
     padding: 14px;

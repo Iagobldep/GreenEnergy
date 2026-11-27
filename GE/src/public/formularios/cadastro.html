@@ -29,12 +29,18 @@
 
                 <div class="campo">
                     <label for="senha">Senha</label>
-                    <input type="password" id="senha" placeholder="Crie uma senha" autocomplete="new-password" required>
+                    <div class="campo-senha">
+                        <input type="password" id="senha" placeholder="Crie uma senha" autocomplete="new-password" required>
+                        <button class="botao-visibilidade" type="button" data-toggle-password="senha" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button>
+                    </div>
                 </div>
 
                 <div class="campo">
                     <label for="confirmarSenha">Confirmar senha</label>
-                    <input type="password" id="confirmarSenha" placeholder="Digite a senha novamente" autocomplete="new-password" required>
+                    <div class="campo-senha">
+                        <input type="password" id="confirmarSenha" placeholder="Digite a senha novamente" autocomplete="new-password" required>
+                        <button class="botao-visibilidade" type="button" data-toggle-password="confirmarSenha" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button>
+                    </div>
                 </div>
 
                 <div class="campo">

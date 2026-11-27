@@ -3,7 +3,7 @@ import mysql from "mysql2";
 const conexao = mysql.createPool({
     host: process.env.DB_HOST || "localhost",
     user: process.env.DB_USER || "root",
-    password: process.env.DB_PASS || "senai2026",
+    password: process.env.DB_PASS || "bar251072",
     database: process.env.DB_NAME || "greenenergy",
     port: process.env.DB_PORT || 3306
 });

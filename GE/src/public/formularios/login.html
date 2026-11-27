@@ -24,7 +24,10 @@
 
                 <div class="campo">
                     <label for="senha">Senha</label>
-                    <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
+                    <div class="campo-senha">
+                        <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
+                        <button class="botao-visibilidade" type="button" data-toggle-password="senha" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button>
+                    </div>
                 </div>
 
                 <p id="mensagemLogin"></p>
